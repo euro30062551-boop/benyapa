@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>เย้ๆ</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff5f9e,#ff8fab,#ffc2d1,#ffd6e0,#cdb4db);
+background-size:400% 400%;
+animation:bg 15s infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{
+opacity:.2;
+transform:scale(.5);
+}
+to{
+opacity:1;
+transform:scale(1.8);
+}
+}
+
+.card{
+position:relative;
+width:470px;
+padding:45px;
+text-align:center;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(18px);
+border:2px solid rgba(255,255,255,.4);
+border-radius:30px;
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+color:white;
+animation:card 1s;
+z-index:10;
+}
+
+@keyframes card{
+from{
+transform:translateY(80px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+h1{
+font-size:45px;
+margin-bottom:20px;
+text-shadow:0 0 20px hotpink;
+}
+
+p{
+font-size:23px;
+margin:10px;
+}
+
+button{
+margin-top:25px;
+padding:18px 45px;
+border:none;
+border-radius:50px;
+font-size:20px;
+background:#ff2e7e;
+color:white;
+cursor:pointer;
+box-shadow:0 0 30px hotpink;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 60px hotpink;
+}
+
+#text{
+margin-top:30px;
+font-size:28px;
+font-weight:bold;
+text-shadow:0 0 15px white;
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+min-height:80px;
+}
+
+#text.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.heart{
+position:absolute;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100vh) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(120vh) rotate(720deg);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️นัมคนสวย❤️</h1>
+
+<p>นัมบ๊องมดตะนอยอุนจิ 🤍</p>
+
+<p>ถึงจะอ้วน 100 โล เค้าก็รักนะ 😂</p>
+
+<button id="btn" onclick="love()">
+💖 กดตรงนี้สิ
+</button>
+
+<div id="text"></div>
+
+</div>
+
+<audio id="beep">
+<source src="https://www.soundjay.com/buttons/sounds/button-09.mp3">
+</audio>
+
+<script>
+
+for(let i=0;i<120;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDuration=Math.random()*2+1+"s";
+
+document.body.appendChild(s);
+
+}
+
+function typeText(message){
+
+let text=document.getElementById("text");
+
+text.innerHTML="";
+
+text.classList.add("show");
+
+let i=0;
+
+let typing=setInterval(()=>{
+
+text.innerHTML+=message.charAt(i);
+
+i++;
+
+if(i>=message.length){
+clearInterval(typing);
+}
+
+},80);
+
+}
+
+function love(){
+
+document.getElementById("beep").play();
+
+document.getElementById("btn").style.display="none";
+
+typeText("เค้ารักนัมที่สุดในโลกเลยนะ ขอบคุณที่เข้ามาในชีวิตเค้า อยู่กับเค้าไปนานๆนะ 💖");
+
+for(let i=0;i<250;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+let emoji=["❤️","💖","💕","💗","💘","💝","🤍","💞"];
+
+h.innerHTML=emoji[Math.floor(Math.random()*emoji.length)];
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(Math.random()*40+20)+"px";
+
+h.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},7000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
